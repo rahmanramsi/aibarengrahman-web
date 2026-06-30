@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#FBFAF7"/>
+  <circle cx="980" cy="120" r="180" fill="#F4F2EC"/>
+  <circle cx="1080" cy="520" r="90" fill="#2D4A3E" opacity="0.12"/>
+  <line x1="80" y1="200" x2="80" y2="560" stroke="#E8E5DD" stroke-width="2"/>
+  <text x="80" y="280" font-family="Georgia, serif" font-size="56" font-weight="500" fill="#1C1B19">Ai Bareng Rahman</text>
+  <text x="80" y="340" font-family="Georgia, serif" font-size="28" font-weight="400" fill="#6B6862">Konsultan &amp; Edukator AI</text>
+  <text x="80" y="380" font-family="Georgia, serif" font-size="20" font-weight="400" fill="#6B6862">Membantu bisnis dan individu memanfaatkan AI secara praktis.</text>
+</svg>

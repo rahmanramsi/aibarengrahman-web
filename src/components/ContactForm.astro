@@ -1,0 +1,58 @@
+---
+---
+
+<form
+  action="https://formspree.io/f/PLACEHOLDER_ID"
+  method="POST"
+  class="mt-8 flex flex-col gap-4 max-w-md"
+>
+  <div>
+    <label for="name" class="block text-sm font-medium text-ink">
+      Nama
+    </label>
+    <input
+      type="text"
+      name="name"
+      id="name"
+      required
+      class="mt-1 w-full rounded-sm border border-border bg-bg px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none"
+    />
+  </div>
+
+  <div>
+    <label for="email" class="block text-sm font-medium text-ink">
+      Email
+    </label>
+    <input
+      type="email"
+      name="email"
+      id="email"
+      required
+      class="mt-1 w-full rounded-sm border border-border bg-bg px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none"
+    />
+  </div>
+
+  <div>
+    <label for="message" class="block text-sm font-medium text-ink">
+      Pesan
+    </label>
+    <textarea
+      name="message"
+      id="message"
+      rows="5"
+      required
+      class="mt-1 w-full rounded-sm border border-border bg-bg px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none resize-y"
+    ></textarea>
+  </div>
+
+  <!-- Formspree: redirect to thanks page after submit -->
+  <input type="hidden" name="_next" value="/thanks" />
+  <input type="hidden" name="_subject" value="Pesan baru dari aibarengrahman.com" />
+
+  <button
+    type="submit"
+    class="self-start rounded-sm bg-accent px-5 py-3 text-sm font-medium text-bg transition-colors hover:bg-accent-hover"
+  >
+    Kirim Pesan
+  </button>
+</form>

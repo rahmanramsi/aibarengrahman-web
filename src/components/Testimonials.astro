@@ -1,0 +1,56 @@
+---
+const testimonials = [
+  {
+    quote:
+      "Workshop Rahman membuka mata tim kami tentang bagaimana AI bisa langsung dipakai di workflow harian. Praktis, bukan teori semata.",
+    name: "Andi Pratama",
+    role: "COO, Startup Logistic",
+    initials: "AP",
+  },
+  {
+    quote:
+      "Sesi konsultasi membantu kami punya roadmap adopsi AI yang realistis — tidak overpromise, fokus pada ROI.",
+    name: "Sari Wulandari",
+    role: "Founder, E-commerce Bekasi",
+    initials: "SW",
+  },
+  {
+    quote:
+      "Sebagai audience non-teknis, saya akhirnya paham konsep AI dasar tanpa kewalahan. Penyampaian Rahman jelas dan sabar.",
+    name: "Budi Santoso",
+    role: "Peserta Workshop UMKM",
+    initials: "BS",
+  },
+];
+---
+
+<section id="testimoni" class="py-20 md:py-28 bg-bg-subtle scroll-mt-16">
+  <div class="mx-auto max-w-5xl px-6">
+    <h2 class="text-3xl md:text-4xl text-ink">Testimoni</h2>
+    <p class="mt-4 text-ink-muted leading-relaxed max-w-2xl">
+      Apa kata klien dan peserta workshop tentang pengalaman bekerja
+      sama dan belajar bersama.
+    </p>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      {
+        testimonials.map((t) => (
+          <figure class="bg-bg border border-border rounded-sm p-6 flex flex-col">
+            <blockquote class="text-sm text-ink leading-relaxed flex-1">
+              "{t.quote}"
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <div class="h-10 w-10 rounded-full bg-bg-subtle border border-border flex items-center justify-center">
+                <span class="text-xs font-medium text-accent">{t.initials}</span>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-ink">{t.name}</p>
+                <p class="text-xs text-ink-muted">{t.role}</p>
+              </div>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

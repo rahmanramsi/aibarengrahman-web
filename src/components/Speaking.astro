@@ -1,0 +1,64 @@
+---
+const experiences = [
+  {
+    year: "2025",
+    title: "Workshop AI untuk UMKM",
+    event: "Kamar Dagang dan Industri Kota Bandung",
+  },
+  {
+    year: "2025",
+    title: "Talk: AI di Tempat Kerja",
+    event: "Tech Meetup Jakarta",
+  },
+  {
+    year: "2024",
+    title: "Panelis: Masa Depan Pekerjaan & AI",
+    event: "Konferensi Digital Ekonomi",
+  },
+  {
+    year: "2024",
+    title: "Workshop Prompt Engineering Dasar",
+    event: "Komunitas Product Manager Indonesia",
+  },
+];
+---
+
+<section id="pengalaman" class="py-20 md:py-28 scroll-mt-16">
+  <div class="mx-auto max-w-5xl px-6">
+    <h2 class="text-3xl md:text-4xl text-ink">
+      Pengalaman Bicara &amp; Workshop
+    </h2>
+    <p class="mt-4 text-ink-muted leading-relaxed max-w-2xl">
+      Berbagai forum di mana saya membahas AI — dari praktik bisnis
+      hingga literasi untuk audience umum.
+    </p>
+
+    <div class="mt-12 relative">
+      <div
+        class="absolute left-[5px] md:left-[95px] top-2 bottom-2 w-px bg-border"
+      >
+      </div>
+
+      <div class="space-y-8">
+        {
+          experiences.map((e) => (
+            <div class="relative flex gap-6 md:gap-12">
+              <div class="w-24 md:text-right shrink-0 pt-0.5">
+                <span class="text-sm font-medium text-accent">
+                  {e.year}
+                </span>
+              </div>
+              <div class="relative shrink-0 pt-1.5">
+                <span class="block h-3 w-3 rounded-full bg-accent border-2 border-bg" />
+              </div>
+              <div class="flex-1">
+                <h3 class="text-lg text-ink">{e.title}</h3>
+                <p class="mt-1 text-sm text-ink-muted">{e.event}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

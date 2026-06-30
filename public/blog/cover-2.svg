@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#FBFAF7"/>
+  <rect x="80" y="80" width="180" height="180" fill="#F4F2EC" rx="4"/>
+  <rect x="280" y="80" width="180" height="180" fill="#2D4A3E" opacity="0.12" rx="4"/>
+  <rect x="480" y="80" width="180" height="180" fill="#F4F2EC" rx="4"/>
+  <rect x="680" y="80" width="180" height="180" fill="#2D4A3E" opacity="0.18" rx="4"/>
+  <rect x="880" y="80" width="180" height="180" fill="#F4F2EC" rx="4"/>
+  <rect x="80" y="500" width="120" height="3" fill="#2D4A3E"/>
+  <text x="80" y="470" font-family="Georgia, serif" font-size="34" font-weight="500" fill="#1C1B19">5 Tools AI Gratis</text>
+</svg>

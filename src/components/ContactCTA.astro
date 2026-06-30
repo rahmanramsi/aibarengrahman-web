@@ -1,0 +1,33 @@
+---
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<section id="kontak" class="py-20 md:py-28 bg-bg-subtle scroll-mt-16">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="grid md:grid-cols-2 gap-12">
+      <div>
+        <h2 class="text-3xl md:text-4xl text-ink">
+          Mari Bicara
+        </h2>
+        <p class="mt-4 text-ink-muted leading-relaxed max-w-md">
+          Punya ide proyek AI, butuh konsultasi strategis, atau ingin
+          mengundang saya bicara di acara Anda? Kirim pesan — saya akan
+          balas dalam 1–2 hari kerja.
+        </p>
+
+        <div class="mt-6">
+          <a
+            href="mailto:hello@aibarengrahman.com"
+            class="text-base font-medium text-accent hover:text-accent-hover transition-colors"
+          >
+            hello@aibarengrahman.com
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <ContactForm />
+      </div>
+    </div>
+  </div>
+</section>
