@@ -1,23 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
-import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Services from "../components/Services.astro";
-import FeaturedPosts from "../components/FeaturedPosts.astro";
-import Speaking from "../components/Speaking.astro";
-import Testimonials from "../components/Testimonials.astro";
-import ContactCTA from "../components/ContactCTA.astro";
+import BlogJournal from "../components/BlogJournal.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
 ---
 
 <Base
-  title="Ai Bareng Rahman"
-  description="Konsultan & Edukator AI — Membantu bisnis dan individu memanfaatkan AI secara praktis."
+  title="Belajar AI Bareng Rahman"
+  description="Catatan Rahman untuk belajar AI dengan bahasa yang dekat, praktis, dan bisa dipraktikkan bareng."
 >
-  <Hero />
-  <About />
-  <Services />
-  <FeaturedPosts />
-  <Speaking />
-  <Testimonials />
-  <ContactCTA />
+  <BlogJournal posts={posts} />
 </Base>

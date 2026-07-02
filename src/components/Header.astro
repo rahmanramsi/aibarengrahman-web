@@ -1,123 +1,30 @@
 ---
 const navItems = [
-  { label: "Tentang", href: "/#about" },
-  { label: "Layanan", href: "/#layanan" },
-  { label: "Blog", href: "/blog" },
-  { label: "Pengalaman", href: "/#pengalaman" },
-  { label: "Kontak", href: "/#kontak" },
+  { label: "Blog", href: "/" },
+  { label: "RSS", href: "/rss.xml" },
 ];
 ---
 
-<header
-  id="site-header"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
->
-  <div class="mx-auto max-w-5xl px-6">
-    <div class="flex h-16 items-center justify-between">
-      <a
-        href="/"
-        class="font-display text-lg font-medium tracking-tight text-ink"
-      >
-        Ai Bareng Rahman
-      </a>
+<header class="border-b border-border bg-bg">
+  <div class="mx-auto flex min-h-16 max-w-3xl items-center justify-between gap-6 px-6">
+    <a
+      href="/"
+      class="font-display text-lg font-medium tracking-tight text-ink"
+    >
+      Belajar AI Bareng Rahman
+    </a>
 
-      <!-- Desktop nav -->
-      <nav class="hidden md:flex items-center gap-7">
-        {
-          navItems.map((item) => (
-            <a
-              href={item.href}
-              class="text-sm text-ink-muted transition-colors hover:text-ink"
-            >
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
-
-      <!-- Mobile hamburger -->
-      <button
-        id="menu-toggle"
-        aria-label="Buka menu"
-        aria-expanded="false"
-        class="md:hidden flex h-9 w-9 items-center justify-center text-ink"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-        >
-          <line x1="3" y1="7" x2="21" y2="7" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="17" x2="21" y2="17" />
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- Mobile menu -->
-  <nav
-    id="mobile-menu"
-    class="hidden md:hidden border-t border-border bg-bg"
-  >
-    <div class="mx-auto max-w-5xl px-6 py-4 flex flex-col gap-4">
+    <nav class="flex items-center gap-4" aria-label="Navigasi utama">
       {
         navItems.map((item) => (
           <a
             href={item.href}
-            class="text-sm text-ink-muted transition-colors hover:text-ink mobile-link"
+            class="text-sm text-ink-muted transition-colors hover:text-accent"
           >
             {item.label}
           </a>
         ))
       }
-    </div>
-  </nav>
+    </nav>
+  </div>
 </header>
-
-<script>
-  const header = document.getElementById("site-header");
-  const toggle = document.getElementById("menu-toggle");
-  const menu = document.getElementById("mobile-menu");
-
-  // Scroll background
-  function onScroll() {
-    if (!header) return;
-    if (window.scrollY > 20) {
-      header.classList.add(
-        "bg-bg/85",
-        "backdrop-blur-md",
-        "border-b",
-        "border-border"
-      );
-    } else {
-      header.classList.remove(
-        "bg-bg/85",
-        "backdrop-blur-md",
-        "border-b",
-        "border-border"
-      );
-    }
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  // Mobile menu
-  toggle?.addEventListener("click", () => {
-    const open = menu?.classList.toggle("hidden") === false;
-    toggle.setAttribute("aria-expanded", String(open));
-  });
-
-  // Close on link click
-  document.querySelectorAll(".mobile-link").forEach((link) => {
-    link.addEventListener("click", () => {
-      menu?.classList.add("hidden");
-      toggle?.setAttribute("aria-expanded", "false");
-    });
-  });
-</script>

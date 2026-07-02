@@ -5,15 +5,16 @@ interface Props {
   image?: string;
 }
 
+const siteName = "Belajar AI Bareng Rahman";
 const {
   title,
-  description = "Konsultan & Edukator AI — Membantu bisnis dan individu memanfaatkan AI secara praktis.",
+  description = "Catatan Rahman untuk belajar AI dengan bahasa yang dekat, praktis, dan bisa dipraktikkan bareng.",
   image = "/og-default.svg",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
-const fullTitle = title === "Ai Bareng Rahman" ? title : `${title} — Ai Bareng Rahman`;
+const fullTitle = title === siteName ? title : `${title} — ${siteName}`;
 ---
 
 <!-- Primary -->
@@ -29,7 +30,7 @@ const fullTitle = title === "Ai Bareng Rahman" ? title : `${title} — Ai Bareng
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
 <meta property="og:locale" content="id_ID" />
-<meta property="og:site_name" content="Ai Bareng Rahman" />
+<meta property="og:site_name" content={siteName} />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Opsi 2 — Reading journal blog</title>
+    <meta
+      name="description"
+      content="Layout blog-only personal, text-first, dan cepat dibaca untuk Belajar AI Bareng Rahman."
+    />
+    <style>
+      :root {
+        --bg: #fcfbf7;
+        --ink: #191816;
+        --muted: #706d66;
+        --faint: #9b978c;
+        --line: #e9e4d8;
+        --accent: #2d4a3e;
+        --accent-bg: #edf3ed;
+        --max: 780px;
+        color-scheme: light;
+      }
+
+      * { box-sizing: border-box; }
+
+      html {
+        background: var(--bg);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(90deg, rgba(45, 74, 62, 0.05) 1px, transparent 1px),
+          var(--bg);
+        background-size: min(9vw, 6rem) 100%;
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.72;
+      }
+
+      a { color: inherit; text-decoration: none; }
+
+      :focus-visible {
+        outline: 3px solid rgba(45, 74, 62, 0.32);
+        outline-offset: 4px;
+        border-radius: 0.45rem;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        transform: translateY(-150%);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 0.6rem 0.85rem;
+        border-radius: 999px;
+      }
+
+      .skip-link:focus { transform: translateY(0); }
+
+      .page {
+        width: min(100% - 2rem, var(--max));
+        margin: 0 auto;
+      }
+
+      .masthead {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 2rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.05rem;
+        letter-spacing: -0.02em;
+      }
+
+      .nav {
+        display: flex;
+        gap: 1rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .nav a {
+        border-bottom: 1px solid transparent;
+        transition: border-color 180ms ease, color 180ms ease;
+      }
+
+      .nav a:hover,
+      .nav a[aria-current="page"] {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .hero {
+        padding: clamp(4rem, 10vw, 8rem) 0 clamp(3rem, 7vw, 5rem);
+      }
+
+      .kicker {
+        margin: 0 0 1.25rem;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1, h2, h3 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 500;
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(3rem, 8vw, 6.4rem);
+      }
+
+      .lede {
+        max-width: 42rem;
+        margin: 1.6rem 0 0;
+        color: var(--muted);
+        font-size: clamp(1.08rem, 2.2vw, 1.34rem);
+      }
+
+      .status-bar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        margin-top: clamp(3rem, 7vw, 5rem);
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+
+      .status-item {
+        background: rgba(252, 251, 247, 0.88);
+        padding: 1rem;
+      }
+
+      .status-item strong {
+        display: block;
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.6rem;
+        font-weight: 500;
+        line-height: 1;
+      }
+
+      .status-item span {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .section-label {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 0 0 1.2rem;
+        color: var(--faint);
+        font-size: 0.76rem;
+        font-weight: 760;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .section-label::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: var(--line);
+      }
+
+      .latest {
+        display: block;
+        padding: 0 0 3.5rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .latest h2 {
+        margin: 0.5rem 0 1rem;
+        font-size: clamp(2.1rem, 5vw, 4rem);
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .tag {
+        color: var(--accent);
+        font-weight: 720;
+      }
+
+      .summary {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .read-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-top: 1.6rem;
+        color: var(--accent);
+        font-weight: 760;
+      }
+
+      .read-link::after {
+        content: "→";
+        transition: transform 180ms ease;
+      }
+
+      .latest:hover .read-link::after,
+      .entry:hover .read-link::after {
+        transform: translateX(0.24rem);
+      }
+
+      .archive {
+        padding: 3.5rem 0 1rem;
+      }
+
+      .entry {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr);
+        gap: clamp(1rem, 4vw, 2rem);
+        padding: 1.8rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .entry-date {
+        color: var(--faint);
+        font-size: 0.92rem;
+      }
+
+      .entry h3 {
+        margin: 0 0 0.65rem;
+        font-size: clamp(1.45rem, 3.2vw, 2.25rem);
+      }
+
+      .entry p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .entry .read-link {
+        margin-top: 0.9rem;
+        font-size: 0.94rem;
+      }
+
+      .note {
+        margin: 3rem 0 0;
+        border-left: 3px solid var(--accent);
+        background: var(--accent-bg);
+        padding: 1rem 1.15rem;
+        color: var(--muted);
+      }
+
+      .note strong { color: var(--ink); }
+
+      footer {
+        padding: 4rem 0 3rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 680px) {
+        .page { width: min(100% - 1.25rem, var(--max)); }
+        .masthead { align-items: flex-start; flex-direction: column; }
+        .status-bar { grid-template-columns: 1fr; }
+        .entry { grid-template-columns: 1fr; gap: 0.4rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Assumption: versi ini sengaja menghapus visual besar dan card grid; prioritasnya membaca cepat, performa ringan, dan arsip blog yang terasa seperti jurnal. -->
+    <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+    <header class="page masthead">
+      <a class="brand" href="/">Belajar AI Bareng Rahman</a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
+    </header>
+
+    <main id="konten" class="page">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="kicker">Catatan Rahman / text-first</p>
+        <h1 id="page-title">Belajar AI bareng Rahman, satu tulisan tiap kali.</h1>
+        <p class="lede">
+          Tempat saya berbagi cara memakai AI dengan bahasa yang dekat. Tidak harus teknis, tidak harus cepat-cepat — yang penting bisa dipahami dan dipraktikkan bareng.
+        </p>
+        <div class="status-bar" aria-label="Ringkasan blog">
+          <div class="status-item"><strong>3</strong><span>artikel awal</span></div>
+          <div class="status-item"><strong>AR</strong><span>catatan Rahman</span></div>
+          <div class="status-item"><strong>RSS</strong><span>siap diikuti</span></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="latest-title">
+        <p class="section-label">Catatan terbaru</p>
+        <a class="latest" href="/blog/cara-mulai-karir-ai/">
+          <div class="meta"><time datetime="2025-06-20">20 Juni 2025</time><span>/</span><span class="tag">karir</span></div>
+          <h2 id="latest-title">Cara mulai karir di bidang AI tanpa background teknis</h2>
+          <p class="summary">
+            Anda tidak perlu degree Computer Science untuk bekerja di bidang AI. Ini roadmap praktis untuk transisi karir.
+          </p>
+          <span class="read-link">Baca tulisan terbaru</span>
+        </a>
+      </section>
+
+      <section class="archive" aria-labelledby="archive-title">
+        <p class="section-label" id="archive-title">Arsip lengkap</p>
+        <a class="entry" href="/blog/5-tools-ai-gratis-2025/">
+          <time class="entry-date" datetime="2025-06-15">15 Juni 2025</time>
+          <div>
+            <h3>5 tools AI gratis yang wajib dicoba di 2025</h3>
+            <p>Daftar tools AI gratis yang langsung berguna untuk produktivitas harian — tanpa biaya, tanpa coding.</p>
+            <span class="read-link">Baca</span>
+          </div>
+        </a>
+        <a class="entry" href="/blog/ai-untuk-umkm/">
+          <time class="entry-date" datetime="2025-06-10">10 Juni 2025</time>
+          <div>
+            <h3>AI untuk UMKM: mulai dari mana?</h3>
+            <p>Panduan praktis untuk pemilik UMKM yang ingin mulai memanfaatkan AI tanpa harus paham coding.</p>
+            <span class="read-link">Baca</span>
+          </div>
+        </a>
+      </section>
+
+      <aside class="note">
+        <strong>Kapan pilih opsi ini:</strong> kalau brand ingin terasa paling personal: seperti jurnal Rahman untuk menemani pembaca belajar AI pelan-pelan.
+      </aside>
+    </main>
+
+    <footer class="page">
+      <span>© 2026 Belajar AI Bareng Rahman · Blog-only prototype · Opsi 2</span>
+    </footer>
+  </body>
+</html>
